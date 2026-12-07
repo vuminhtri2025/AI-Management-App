@@ -34,12 +34,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Cài Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Cài platform và build-tools
+      - name: Chấp nhận license và cài platform, build-tools
+        # Runner Ubuntu của GitHub đã có sẵn Android SDK (ANDROID_HOME).
+        # Chấp nhận license không tương tác để không bị treo ở câu hỏi y/N.
         run: |
-          yes | sdkmanager --licenses > /dev/null
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
           sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       - name: Cài Gradle 8.9
